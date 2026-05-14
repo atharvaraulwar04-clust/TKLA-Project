@@ -1,0 +1,48 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    background: #0f172a;
+    color: white;
+}
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #111827;
+    padding: 30px;
+}
+
+.sidebar h2 {
+    color: cyan;
+    margin-bottom: 10px;
+}
+
+.sidebar ul {
+    list-style: none;
+    margin-top: 30px;
+}
+
+.sidebar ul li {
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #1e293b;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.sidebar ul li:hover {
+    background: cyan;
+    color: black;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+}

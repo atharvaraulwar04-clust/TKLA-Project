@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TKLA Predictive Maintenance Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+
+    <h2>TKLA</h2>
+    <p>Industrial Monitoring System</p>
+
+    <ul>
+        <li>Dashboard</li>
+        <li>Machine Health</li>
+        <li>Analytics</li>
+        <li>Alerts</li>
+        <li>Reports</li>
+    </ul>
+
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Predictive Maintenance Dashboard</h1>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards">
+
+        <div class="card">
+            <h3>Temperature</h3>
+            <p>{{ temperature }} °C</p>
+        </div>
+
+        <div class="card">
+            <h3>Vibration</h3>
+            <p>{{ vibration }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Pressure</h3>
+            <p>{{ pressure }} PSI</p>
+        </div>
+
+        <div class="card">
+            <h3>Motor Current</h3>
+            <p>{{ current }} A</p>
+        </div>
+
+    </div>
+
+    <!-- Prediction Section -->
+    <div class="prediction-section">
+
+        <h2>Machine Status</h2>
+
+        {% if prediction == 1 %}
+            <div class="danger-alert">
+                Machine Failure Likely
+            </div>
+        {% else %}
+            <div class="safe-alert">
+                Machine Running Normally
+            </div>
+        {% endif %}
+
+        <h3>Prediction Confidence: {{ confidence }}%</h3>
+
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-container">
+        <canvas id="machineChart"></canvas>
+    </div>
+
+</div>
+
+<!-- Chart Script -->
+<script>
+
+const ctx = document.getElementById('machineChart');
+
+new Chart(ctx, {
+
+    type: 'line',
+
+    data: {
+
+        labels: ['Temperature', 'Vibration', 'Pressure', 'Current'],
+
+        datasets: [{
+
+            label: 'Machine Parameters',
+
+            data: [
+                {{ temperature }},
+                {{ vibration }},
+                {{ pressure }},
+                {{ current }}
+            ],
+
+            borderWidth: 3,
+            tension: 0.4
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+            legend: {
+                labels: {
+                    color: 'white'
+                }
+            }
+        },
+
+        scales: {
+
+            x: {
+                ticks: {
+                    color: 'white'
+                }
+            },
+
+            y: {
+                ticks: {
+                    color: 'white'
+                }
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
